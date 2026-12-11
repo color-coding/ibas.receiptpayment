@@ -141,6 +141,13 @@ namespace receiptpayment {
                                 }),
                             }),
                             new sap.extension.table.DataColumn("", {
+                                label: ibas.i18n.prop("bo_assetrecharge_organization"),
+                                template: new sap.extension.m.OrganizationText("", {}).bindProperty("bindingValue", {
+                                    path: "organization",
+                                    type: new sap.extension.data.Alphanumeric()
+                                })
+                            }),
+                            new sap.extension.table.DataColumn("", {
                                 label: ibas.i18n.prop("bo_assetrecharge_reference1"),
                                 template: new sap.extension.m.Text("", {
                                 }).bindProperty("bindingValue", {
