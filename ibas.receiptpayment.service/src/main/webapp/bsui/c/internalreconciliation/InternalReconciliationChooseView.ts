@@ -91,13 +91,18 @@ namespace receiptpayment {
                                 }),
                             }),
                             new sap.extension.table.DataColumn("", {
-                                label: ibas.i18n.prop("bo_internalreconciliation_remarks"),
-                                template: new sap.extension.m.Text("", {
-                                }).bindProperty("bindingValue", {
-                                    path: "remarks",
-                                    type: new sap.extension.data.Alphanumeric(),
-                                }),
-                                width: "16rem",
+                                label: ibas.i18n.prop("bo_internalreconciliation_dataowner"),
+                                template: new sap.extension.m.UserText("", {}).bindProperty("bindingValue", {
+                                    path: "dataOwner",
+                                    type: new sap.extension.data.Alphanumeric()
+                                })
+                            }),
+                            new sap.extension.table.DataColumn("", {
+                                label: ibas.i18n.prop("bo_internalreconciliation_organization"),
+                                template: new sap.extension.m.OrganizationText("", {}).bindProperty("bindingValue", {
+                                    path: "organization",
+                                    type: new sap.extension.data.Alphanumeric()
+                                })
                             }),
                         ],
                         nextDataSet(event: sap.ui.base.Event): void {
